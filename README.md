@@ -46,7 +46,7 @@ This direction supports applications in assistive robotics, industrial automatio
 
 ## Contact & Further Work
 
-- Portfolio site: [yagnesh-portfolio-eight.vercel.app](https://yagnesh-portfolio-eight.vercel.app)
+- Portfolio site: [yagneshkumarkoduru.vercel.app](https://yagneshkumarkoduru.vercel.app)
 - GitHub: [yagneshkumarkoduru](https://github.com/yagneshkumarkoduru)
 - LinkedIn & Email: available on request
 
