@@ -12,21 +12,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "atlas",
-    index: "01",
-    type: "Physical intelligence / Current work",
-    summary: "A simulation-first, verification-led control layer for sensor-driven physical systems.",
-    evidence: "All published metrics are from versioned synthetic replay and workstation simulation. Physical board timing, power, and fault containment results are in progress.",
-    metrics: [
-      "12.7× lower nonzero commands under flatline fault",
-      "92.1% reduction in unsafe command rate",
-      "8.0× feature-stage parallelization",
-      "0.946 ms p95 end-to-end replay latency"
-    ],
-  },
-  {
     id: "es-fa",
-    index: "02",
+    index: "01",
     type: "Independent research",
     title: "ES-FA - Event-Driven SNN Accelerator on FPGA",
     summary: "Hardware-aware spiking neural network acceleration targeting the Xilinx Kria KV260.",
@@ -42,7 +29,7 @@ export const projects: Project[] = [
   },
   {
     id: "cce-qos",
-    index: "03",
+    index: "02",
     type: "Independent research",
     title: "CCE-QOS - Constraint-Coupled Energy QUBO Scheduling",
     summary: "NPU compiler scheduling formulated as a QUBO with Adaptive Penalty Refinement.",
@@ -57,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     id: "pid",
-    index: "04",
+    index: "03",
     type: "Control systems",
     title: "Precision-Drive Dynamics - Nonlinear Motor Control",
     summary: "From classical PID baselines to neural-adaptive sliding-mode control with safety filtering.",
@@ -71,7 +58,7 @@ export const projects: Project[] = [
     links: [{ href: "https://github.com/yagneshkumarkoduru/Precision-Drive-Dynamics", label: "View on GitHub" }],
   },
   {
-    index: "05",
+    index: "04",
     type: "Software systems",
     summary: "Policy-first, auditable work orchestration for multi-channel AI employees.",
     evidence: "The system is designed for controlled, auditable execution rather than unrestricted automation.",
@@ -83,7 +70,7 @@ export const projects: Project[] = [
   },
   {
     id: "product",
-    index: "06",
+    index: "05",
     type: "Product contributions",
     title: "Fluidity & Vyntt - Product & Launch Work",
     summary: "Frontend, product, and early go-to-market contributions.",
