@@ -1,120 +1,114 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PortraitLens } from "../components/PortraitLens";
-import { Marquee } from "../components/Marquee";
-import { projects } from "../data/projects";
+import { profile, projects, timeline } from "../data/content";
+import { SignalScope } from "../components/SignalScope";
+import { Principles } from "../components/Principles";
+import { ProjectCard } from "../components/ProjectCard";
+import { EvidenceLegend } from "../components/EvidenceLegend";
+import { allResults, negativeCount } from "../lib/derived";
+import { useDocumentTitle } from "../lib/useDocumentTitle";
 
-gsap.registerPlugin(ScrollTrigger);
+export default function Home() {
+  useDocumentTitle();
+  const featured = projects.filter((p) => p.featured);
+  // The intro's first sentence is the headline; the rest of it is the method below.
+  const [lead, ...rest] = profile.intro.split(/(?<=\.)\s+/);
+  const [leadA, leadB] = lead.replace(/\.$/, "").split(/,\s*then\s+/);
 
-function Arrow() { return <span aria-hidden="true">&#8599;</span>; }
-
-export function Home() {
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      // Hero — clip reveal on title lines
-      gsap.set(".hero-line", { yPercent: 110, opacity: 0 });
-      gsap.set(".hero-kicker, .hero-sub, .hero-actions", { y: 22, opacity: 0 });
-
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.to(".hero-kicker", { y: 0, opacity: 1, duration: 0.5 })
-        .to(".hero-line", { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.08 }, "-=0.25")
-        .to(".hero-sub", { y: 0, opacity: 1, duration: 0.6 }, "-=0.45")
-        .to(".hero-actions", { y: 0, opacity: 1, duration: 0.55 }, "-=0.3");
-
-      gsap.fromTo(".portrait-frame",
-        { clipPath: "polygon(8% 0,100% 0,100% 70%,70% 100%,0 100%,0 8%)", scale: 0.96 },
-        { clipPath: "polygon(8% 0,100% 0,100% 91%,91% 100%,0 100%,0 8%)", scale: 1, duration: 1.3, ease: "power4.out", delay: 0.15 }
-      );
-
-      // Instrument rows
-      gsap.utils.toArray<HTMLElement>(".instrument-row").forEach((el, i) => {
-        gsap.fromTo(el,
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: i * 0.06,
-            scrollTrigger: { trigger: el, start: "top 86%" } }
-        );
-      });
-
-      // Story chapters
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach(el => {
-        gsap.fromTo(el,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 84%" } }
-        );
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
-  return <div ref={root}>
-
-    {/* ── HERO ─────────────────────────────────────────────────── */}
-    <section className="hero-v2">
-      <div className="hero-v2-copy">
-        <p className="hero-kicker">Embedded systems · Physical AI · RTL research</p>
-        <h1 className="hero-v2-title">
-          <span className="hero-line hero-line-one">Koduru</span>
-          <span className="hero-line hero-line-two">Yagnesh <em>Kumar.</em></span>
-        </h1>
-        <p className="hero-sub">I build systems that prove themselves.</p>
-        <div className="hero-actions">
-          <Link className="button button-primary" to="/record">Open the record <Arrow /></Link>
-          <a className="button button-quiet" href="#work">See the work <Arrow /></a>
+  return (
+    <>
+      <section className="hero wrap" aria-labelledby="hero-title">
+        <div className="hero-meta label rise" style={{ ["--d" as string]: 0 }}>
+          <span>Datasheet <b>YKK-01</b></span>
+          <span>Projects <b>{projects.length}</b></span>
+          <span>Labelled results <b>{allResults.length}</b></span>
+          <span>Negative results kept <b>{negativeCount}</b></span>
+          <span>Based in <b>{profile.location}</b></span>
         </div>
-      </div>
-      <PortraitLens />
-    </section>
 
-    {/* ── MARQUEE ──────────────────────────────────────────────── */}
-    <Marquee />
+        <h1 id="hero-title" className="hero-name display rise" style={{ ["--d" as string]: 1 }}>
+          <span className="line">Yagnesh Kumar</span>
+          <span className="line"><em>Koduru</em></span>
+        </h1>
 
-    {/* ── INSTRUMENTS ──────────────────────────────────────────── */}
-    <section id="work" className="instruments-section">
-      <header className="instruments-head reveal">
-        <p className="section-label">Selected systems</p>
-        <Link className="text-link" to="/record">Full record <Arrow /></Link>
-      </header>
-      <div className="instruments-list">
-        {projects.slice(0, 4).map(p => (
-          <Link to={`/record#${p.id}`} className="instrument-row" key={p.id}>
-            <span className="inst-index">{p.index}</span>
-            <span className="inst-metric">{p.metrics[0].split(" ")[0]}</span>
-            <div className="inst-body">
-              <h3>{p.title.split(" - ")[0]}</h3>
-              <p>{p.summary.split(".")[0]}.</p>
+        <div className="hero-body grid">
+          <div className="hero-copy">
+            <p className="hero-line rise" style={{ ["--d" as string]: 2 }}>
+              {leadB ? <>{leadA}, then <em>{leadB}.</em></> : lead}
+            </p>
+            <div className="hero-role rise" style={{ ["--d" as string]: 3 }}>
+              <span className="label">Role</span>
+              <p>{profile.role}.</p>
             </div>
-            <span className="inst-arrow"><Arrow /></span>
-          </Link>
-        ))}
-      </div>
-    </section>
+            <div className="hero-actions rise" style={{ ["--d" as string]: 4 }}>
+              <Link className="btn" to="/work">See the work <span className="arrow" aria-hidden="true">→</span></Link>
+              <Link className="btn btn--ghost" to="/contact">Get in touch</Link>
+            </div>
+          </div>
+          <div className="hero-figure rise" style={{ ["--d" as string]: 3 }}>
+            <SignalScope />
+          </div>
+        </div>
+      </section>
 
-    {/* ── SIGNAL SECTION ───────────────────────────────────────── */}
-    <section className="story-chapter reveal">
-      <p className="section-label">The approach</p>
-      <h2>Every claim<br />has a proof.</h2>
-      <div className="story-copy">
-        <p>Each project runs against a declared interface, a reproducible test, and a stated boundary. The number either holds or it doesn't.</p>
-        <p>ES-FA, CertGuard, CCE-QOS, and Limen each started as a question about how a system should behave when things go wrong. The answers are measured, not described.</p>
-      </div>
-    </section>
+      <section className="section wrap" aria-labelledby="method-title">
+        <div className="section-head">
+          <span className="label">§1 Method</span>
+          <h2 id="method-title">How I work</h2>
+          <p>{rest.join(" ")}</p>
+        </div>
+        <Principles />
+      </section>
 
-    {/* ── CLOSING ──────────────────────────────────────────────── */}
-    <section className="closing reveal">
-      <h2>The work keeps<br /><span>improving.</span></h2>
-      <p>Each version is clearer, stronger, and more honest than the last.</p>
-      <div className="hero-actions">
-        <Link className="button button-primary" to="/record">Open the record <Arrow /></Link>
-        <Link className="button button-quiet" to="/contact">Start a conversation <Arrow /></Link>
-      </div>
-    </section>
+      <section className="section wrap" aria-labelledby="featured-title">
+        <div className="section-head">
+          <span className="label">§2 Selected work</span>
+          <h2 id="featured-title">Three datasheets to start with</h2>
+          <Link className="text-link head-link" to="/work">All {projects.length} projects <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="featured">
+          {featured.map((p) => <ProjectCard key={p.id} project={p} featured />)}
+        </div>
+      </section>
 
-  </div>;
+      <section className="section wrap" aria-labelledby="legend-title">
+        <div className="section-head">
+          <span className="label">§3 Reading the numbers</span>
+          <h2 id="legend-title">Every figure carries a label</h2>
+          <p>Four kinds of evidence, never mixed. A simulated gain is not presented as a measurement.</p>
+        </div>
+        <EvidenceLegend />
+      </section>
+
+      <section className="section wrap" aria-labelledby="timeline-title">
+        <div className="section-head">
+          <span className="label">§4 Record</span>
+          <h2 id="timeline-title">From school builds to research</h2>
+          <Link className="text-link head-link" to="/about">Full background <span aria-hidden="true">→</span></Link>
+        </div>
+        <ol className="timeline-strip">
+          {timeline.map((t) => (
+            <li key={t.period} data-reveal>
+              <span className="label">{t.period}</span>
+              <h3>{t.title}</h3>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="cta" aria-labelledby="cta-title">
+        <div className="wrap grid">
+          <h2 id="cta-title" className="display">Questions about a result? <em>Ask for the evidence.</em></h2>
+          <div className="cta-side">
+            <p>Email is best for research questions, collaboration and requests for on-request code. WhatsApp works for a quick hello.</p>
+            <div className="hero-actions">
+              <a className="btn" href={profile.links.email}>Email me <span className="arrow" aria-hidden="true">→</span></a>
+              <a className="btn btn--ghost" href={profile.links.whatsapp} target="_blank" rel="noopener noreferrer">
+                Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }

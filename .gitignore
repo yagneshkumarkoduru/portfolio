@@ -5,3 +5,5 @@ docs/
 .env
 .env.*
 github-profile/
+
+.claude/

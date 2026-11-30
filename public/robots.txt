@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yagneshkumarkoduru.vercel.app/sitemap.xml
