@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you reuse or reference the source code of this site, please cite it as below. The license covers the source code only; see the README for what is excluded."
+type: software
+title: "Research portfolio website of Yagnesh Kumar Koduru"
+authors:
+  - family-names: "Koduru"
+    given-names: "Yagnesh Kumar"
+repository-code: "https://github.com/yagneshkumarkoduru/portfolio"
+url: "https://yagneshkumarkoduru.vercel.app"
+license: "MIT"
+keywords:
+  - "portfolio"
+  - "vite"
+  - "react"
+  - "typescript"

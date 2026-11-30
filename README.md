@@ -43,3 +43,23 @@ npm run preview    # serve the production build
 ```
 
 Requires Node 20 or newer.
+
+## License
+
+The **source code** in this repository (TypeScript, CSS, HTML, configuration
+and build scripts) is released under the [MIT License](LICENSE).
+
+The MIT License does **not** cover the following, which remain
+**Copyright (c) 2026 Yagnesh Kumar Koduru, all rights reserved**:
+
+- the portrait photograph (`public/yagnesh-koduru.webp`) and the social
+  preview image (`public/og-image.png`);
+- the written content of the site: project descriptions, results text,
+  biography and other copy, including the text held in `src/data/content.ts`.
+
+You may fork the code to build your own site, but please replace the portrait
+and the written content with your own. Fonts and npm dependencies keep their
+own licenses.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute and
+[SECURITY.md](SECURITY.md) to report a vulnerability.
